@@ -71,6 +71,7 @@
 
 ## Working conventions
 
+- When the user asks for an LOE, interpret it as a layperson's level-of-effort assessment: explain how hard the work is, what makes it difficult, the main uncertainties and dependencies, and whether it is a small, moderate, large, or exceptionally difficult undertaking. Do not answer primarily in engineer-hours, staffing, or full-time schedules unless the user explicitly asks for those estimates.
 - Confirm substantial architectural, structural, or repository-organization changes before implementing them. Exploratory discussion does not make a proposal final.
 - Treat discrepancies in path spelling, capitalization, staging state, repository layout, or other user-created structure as unresolved intent. Ask the user before changing or committing a discrepancy; never silently normalize it or include a guessed correction in a commit.
 - When the user asks to commit a decision to project memory, says “going forward,” or otherwise establishes a durable rule, consider whether this file should also be updated. Add it only when it is useful to future repository work and appropriate for a public file; keep private or session-specific context out.
