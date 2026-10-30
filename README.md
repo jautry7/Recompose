@@ -1,25 +1,20 @@
 # Recompose
 
-Recompose is an experimental macOS app that reconstructs an Icon Composer `.icon` document for icon stacks found in a compiled macOS asset catalog (`Assets.car` file). Because compilation can discard, transform, or specialize source data, **Recompose cannot perfectly reconstruct the icon document as originally authored.**
-
-Drop in any `.car` file and Recompose will identify the icon stack(s) present in the catalog, recover the underlying layer stack and rendering annotations, and save it as an editable `.icon` document which you can open in Icon Composer.
+Recompose is an app that can reconstruct an `.icon` document from the compiled asset catalog of a macOS app. Just drag and drop any macOS app into Recompose and it will locate the app's icon and reconstruct it as a fully editable Icon Composer document. You can also drag and drop a compiled asset catalog (`Assets.car` file) directly into Recompose for the same effect.
 
 [Download Recompose](https://github.com/jautry7/recompose/releases/latest)
 
 ![screenshot](docs/screenshot.png)
 
-## How to use
+## How it works
 
-Recompose requires a compiled asset catalog ( `.car` file); you can drop this file into Recompose directly, or you can drop in an application bundle and Recompose will identify the `Assets.car` file inside. To locate the standard `Assets.car` file yourself:
+When an app is built and compiled for distribution, the original Icon Composer document created by the developer is compiled into the app's asset catalog (`Assets.car` file) as an `IconImageStack` asset. Recompose reverses that process by identifying the `IconImageStack` asset(s) within the compiled catalog and then reassembling the underlying layer stack and rendering annotations into an editable `.icon` file.
 
-- Right click on an app and select "Show packaged contents"
-- Navigate to `Contents/Resources/Assets.car`
+Recompose accepts `.car` files directly, but you can also drag and drop an app directly into Recompose and it will use the standard asset catalog at `Contents/Resources/Assets.car`.
 
-If multiple icons are present in the catalog, Recompose will offer all `IconImageStack` assets it finds.
+If multiple `IconImageStack` assets are present in the catalog, Recompose will offer a dropdown to save each of the assets it finds.
 
-Preview the icon in each of the three appearances modes using the toggle in the right-hand panel. This toggle is for preview purposes only; the saved `.icon` document contains the details necessary for rendering all three appearance modes.
-
-Note that not all apps use the modern stack system for their icon, so Recompose will not work for every app.
+Note that not all apps use Icon Composer documents for their icon, so Recompose will not work for every app:
 
 - If an asset catalog contains the traditional bitmap icon set that was standard for Mac apps prior to 2025, Recompose will explain that this icon format was found but cannot be reconstructed into an Icon Composer document.
 - If an asset catalog does not contain any app icon, or if an app doesn't contain an asset catalog at all, Recompose will report that no icon was found.
@@ -45,8 +40,8 @@ See the [complete command-line reference](docs/cli.md) for details.
 
 ## Watchouts
 
-- The reconstruction pipeline is considered mature and stable, and has been extensively validated with human eyes, but a reverse engineering project is never perfect; minor details in the recomposed icon may not perfectly match the original rendering.
-- Recompose relies on private CoreUI interfaces and undocumented Apple behavior, so results may vary or break with later macOS releases. The app is fully tested and confirmed compatible with macOS Golden Gate 27.0; reconstruction of Tahoe-era icons are supported, but full support for macOS Tahoe is still WIP.
+- Because compilation can discard, transform, or specialize source data, **Recompose cannot perfectly reconstruct the icon document as originally authored.** The reconstruction pipeline is considered mature and has been heavily validated (by humans), but minor details in the recomposed icon may not perfectly match the original rendering.
+- Recompose relies on private CoreUI interfaces and undocumented Apple behavior, so results may vary or break with later macOS releases. The app was built and tested against frameworks present in macOS Golden Gate 27; reconstruction of Tahoe-era icons are supported, but runtime support for macOS Tahoe is still WIP.
 
 ## Notes
 
